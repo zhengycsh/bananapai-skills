@@ -1,0 +1,12 @@
+{
+  "topic": "SpaceX / Grok Bot 负责人 Lauren Tan（土豆姐）自述删掉 99% 写给 AI 的废话说明书",
+  "source_url": "https://mp.weixin.qq.com/s/5SWkgkXOmyoWvUL2ZV1a7A",
+  "track": "breakout_main",
+  "traffic_score": 92,
+  "persona_score": 95,
+  "three_step_insight": {
+    "public_instinct": "用 AI 老出错，肯定是规矩写得不够细，赶紧再补几条提示词。",
+    "evidence_truth": "原演讲复盘提醒：3,000/11,000 次改动是舞台自述（无第三方审计）；但她把 70% 精力放进验收检查而不是写长提示词，光靠堆字数只会让产出 +66%、事故 +242.7%。",
+    "counter_intuitive_take": "写给 AI 的说明书越长越爱糊弄人；把反复犯的错改成模板或硬校验，删掉 99% 废话才真正省心。"
+  }
+}

@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>别再给AI写长说明书了 — 小红书纯白极简图卡预览</title>
+<style>
+:root {
+  --bg:#FAF8F4;--surface:#F3EFE8;--surface_alt:#FFFFFF;--ink:#141413;--ink_soft:#3D3C38;--muted:#7A776F;--line:#E3DED4;--line_strong:#141413;--accent:#B91C1C;--accent_soft:#FCF2F2;--accent_ink:#FFFFFF;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #F8FAFC;
+  color: #111827;
+  font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+}
+header {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E5E7EB;
+  padding: 20px 32px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.hd-left h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+}
+.hd-sub {
+  font-size: 13px;
+  color: #6B7280;
+}
+.hd-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.t-btn, .act-btn {
+  appearance: none;
+  background: #FFFFFF;
+  border: 1px solid #D1D5DB;
+  color: #111827;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.t-btn.active {
+  border-color: #111827;
+  background: #111827;
+  color: #FFFFFF;
+}
+.t-swatch {
+  width: 9px; height: 9px; border-radius: 2px; display: inline-block;
+}
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 28px 32px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 24px;
+}
+.card-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.slot-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #6B7280;
+  font-weight: 600;
+}
+.card-scale {
+  width: 360px;
+  height: 480px;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 2px 14px rgba(15, 23, 42, 0.06);
+  background: #FFFFFF;
+}
+.card-scale .xhs-card {
+  transform: scale(0.333333);
+  transform-origin: top left;
+}
+.panel {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 22px 26px;
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.panel h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #111827;
+}
+.wx-wrap {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.wx-wrap .wx-cover {
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+  border-radius: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th, td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #F1F5F9;
+}
+th {
+  color: #6B7280;
+  font-weight: 700;
+  background: #F8FAFC;
+}
+code {
+  background: #F3F4F6;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.cap-box {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 1.7;
+  font-size: 14px;
+  background: #F8FAFC;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 16px 18px;
+  font-family: inherit;
+}
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #111827;
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.toast.show { opacity: 1; }
+
+.xhs-card {
+  width: 1080px;
+  height: 1440px;
+  background: var(--bg);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  padding: 64px 76px 52px;
+  box-sizing: border-box;
+  font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.xhs-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 8px;
+  background: var(--accent);
+}
+.c-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 26px;
+  border-bottom: 1.5px solid var(--line);
+  flex-shrink: 0;
+}
+.c-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink_soft);
+}
+.c-dot {
+  width: 12px; height: 12px;
+  background: var(--accent);
+  display: inline-block;
+  border-radius: 2px;
+}
+.c-page {
+  font-family: "DIN Alternate", "Inter", "SF Pro Display", "Segoe UI", ui-sans-serif, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.c-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 58px 0 36px;
+  min-height: 0;
+}
+.c-cover-body {
+  justify-content: center;
+  padding-top: 24px;
+}
+.c-cover-rule {
+  width: 96px;
+  height: 8px;
+  background: var(--accent);
+  margin-bottom: 44px;
+}
+.c-cover-title {
+  font-family: Georgia, "Noto Serif SC", "Songti SC", "PingFang SC", serif;
+  font-size: 98px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin: 0 0 36px;
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.c-cover-title-sm {
+  font-size: 74px;
+  line-height: 1.22;
+}
+.c-cover-sub {
+  font-size: 35px;
+  line-height: 1.6;
+  color: var(--ink_soft);
+  margin: 0 0 92px;
+  font-weight: 400;
+  max-width: 860px;
+}
+.c-hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  background: transparent;
+  border-top: 2px solid var(--line_strong);
+  border-bottom: 1.5px solid var(--line);
+  padding: 40px 0 36px;
+}
+.c-stat-top {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+.c-stat-num {
+  font-family: Georgia, "DIN Alternate", "Inter", serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 94px;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 0.96;
+  white-space: nowrap;
+  letter-spacing: -0.035em;
+}
+.c-stat-track {
+  width: 100%;
+  height: 8px;
+  background: var(--line);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.c-stat-fill {
+  width: 78%;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 99px;
+}
+.c-stat-right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.c-stat-label {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.c-stat-note {
+  font-size: 24px;
+  color: var(--muted);
+}
+.c-title {
+  font-size: 62px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin: 0 0 54px;
+  color: var(--ink);
+}
+.c-point-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-evenly;
+}
+.c-title-compact { font-size: 52px; margin-bottom: 30px; }
+.c-point-list-compact .c-point-row { padding: 20px 0; }
+.c-point-list-compact .c-point-head { font-size: 29px; margin-bottom: 6px; }
+.c-point-list-compact .c-point-body { font-size: 24px; line-height: 1.45; }
+.c-point-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  padding: 34px 0;
+  border-top: 1.5px solid var(--line);
+}
+.c-point-row:last-child {
+  border-bottom: 1.5px solid var(--line);
+}
+.c-icon-box {
+  width: 66px;
+  height: 66px;
+  border: 1.5px solid var(--line);
+  background: var(--accent_soft);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.c-point-copy {
+  flex: 1;
+  min-width: 0;
+}
+.c-point-head {
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.c-pnum {
+  font-family: "DIN Alternate", "Inter", sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--accent);
+}
+.c-point-body {
+  font-size: 28px;
+  line-height: 1.55;
+  color: var(--ink_soft);
+}
+.c-cmp-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+  justify-content: center;
+}
+.c-cmp-box {
+  padding: 38px 42px;
+  border-radius: 10px;
+}
+.c-cmp-old {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+}
+.c-cmp-new {
+  background: var(--bg);
+  border: 2px solid var(--line_strong);
+  border-left: 8px solid var(--accent);
+}
+.c-cmp-label {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+.c-cmp-label-new {
+  color: var(--accent);
+}
+.c-cmp-box ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.c-cmp-box li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  font-size: 28px;
+  line-height: 1.48;
+  color: var(--ink_soft);
+}
+.c-cmp-new li {
+  color: var(--ink);
+  font-weight: 600;
+}
+.c-li-ic {
+  margin-top: 7px;
+  flex-shrink: 0;
+  display: flex;
+}
+.c-cmp-arrow {
+  display: flex;
+  justify-content: center;
+  padding: 4px 0;
+}
+.c-cmp-verdict {
+  margin-top: 18px;
+  background: var(--accent_soft);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 24px 30px;
+  font-size: 27px;
+  font-weight: 800;
+  color: var(--accent);
+  text-align: center;
+}
+.c-flow-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+  padding-top: 8px;
+}
+.c-step {
+  display: flex;
+  gap: 30px;
+  flex: 1;
+  min-height: 0;
+}
+.c-step-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 56px;
+}
+.c-step-dot {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-family: "DIN Alternate", "Inter", sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.c-step:first-child .c-step-dot {
+  background: var(--accent);
+}
+.c-step-line {
+  width: 2.5px;
+  flex: 1;
+  background: var(--line);
+  margin: 12px 0;
+}
+.c-step-last .c-step-line {
+  display: none;
+}
+.c-step-card {
+  flex: 1;
+  padding: 6px 0 38px;
+  border-bottom: 1px dashed var(--line);
+}
+.c-step-last .c-step-card {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.c-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.c-step-title {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.c-step-pill {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent_soft);
+  border: 1.5px solid var(--line);
+  padding: 7px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.c-step-detail {
+  font-size: 28px;
+  line-height: 1.55;
+  color: var(--ink_soft);
+}
+.c-verdict-body {
+  justify-content: center;
+  gap: 54px;
+}
+.c-verdict-body .c-title {
+  margin-bottom: 0;
+}
+.c-quote-block {
+  border-left: 8px solid var(--accent);
+  padding: 16px 0 16px 40px;
+}
+.c-quote-block p {
+  font-family: Georgia, "Noto Serif SC", "Songti SC", "PingFang SC", serif;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0;
+}
+.c-tk-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+}
+.c-tk-col {
+  border-top: 3px solid var(--ink);
+  padding-top: 24px;
+}
+.c-tk-head {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 14px;
+  letter-spacing: 0.04em;
+}
+.c-tk-body {
+  font-size: 28px;
+  line-height: 1.55;
+  color: var(--ink_soft);
+}
+.c-cta-box {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  padding: 30px 34px;
+  border-radius: 10px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.c-cta-ic {
+  display: flex;
+  flex-shrink: 0;
+}
+.c-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 26px;
+  border-top: 1.5px solid var(--line);
+  flex-shrink: 0;
+}
+.c-handle {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+.c-meta {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.c-swipe {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink_soft);
+}
+.c-end-mark {
+  font-family: "DIN Alternate", "Inter", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+/* 900x383 WeChat Cover */
+.wx-cover {
+  width: 900px;
+  height: 383px;
+  background: var(--bg);
+  color: var(--ink);
+  display: flex;
+  box-sizing: border-box;
+  border: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+  font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+}
+.wx-cover::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: var(--accent);
+}
+.wx-left {
+  flex: 1;
+  padding: 40px 44px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.wx-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.wx-eyebrow .c-dot { width: 9px; height: 9px; }
+.wx-title {
+  font-size: 50px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.wx-sub {
+  font-size: 19px;
+  line-height: 1.48;
+  color: var(--ink_soft);
+  max-width: 500px;
+}
+.wx-handle {
+  margin-top: 22px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.wx-right {
+  width: 280px;
+  background: var(--surface);
+  border-left: 1.5px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  text-align: center;
+}
+.wx-stat {
+  font-family: "DIN Alternate", "Inter", "PingFang SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 62px;
+  font-weight: 900;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.wx-stat-label {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink_soft);
+  line-height: 1.4;
+}
+.c-cover-title, .c-title { text-wrap: balance; }
+.c-ev-frame {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.c-ev-frame img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.c-ev-cap {
+  margin: 26px 0 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.48;
+  color: var(--ink);
+}
+.c-ev-note {
+  margin-top: 16px;
+  background: var(--accent_soft);
+  border-left: 6px solid var(--accent);
+  padding: 18px 24px;
+  font-size: 25px;
+  color: var(--ink_soft);
+  line-height: 1.45;
+}
+.c-ba-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+}
+.c-ba-card {
+  flex: 1;
+  min-height: 0;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--surface);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.c-ba-after {
+  background: var(--bg);
+  border: 2px solid var(--line_strong);
+}
+.c-ba-card img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.c-ba-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--ink_soft);
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: 800;
+  padding: 5px 14px;
+  border-radius: 6px;
+}
+.c-ba-tag-after {
+  background: var(--accent);
+}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="hd-left">
+    <h1>别再给AI写长说明书了</h1>
+    <div class="hd-sub">共 6 张 3:4 图卡（1080×1440）· 纯白极简 · 零生图 API · 同步预览 900×383 公众号封面</div>
+  </div>
+  <div class="hd-tools">
+    <button class="t-btn" data-theme="editorial-white"><span class="t-swatch" style="background:#DC2626"></span>绯红杂志白</button><button class="t-btn" data-theme="slate-graphite"><span class="t-swatch" style="background:#18181B"></span>石墨建筑白</button><button class="t-btn" data-theme="sage-note"><span class="t-swatch" style="background:#0F766E"></span>黛青笔记白</button><button class="t-btn active" data-theme="ivory-serif"><span class="t-swatch" style="background:#B91C1C"></span>米纸画报衬线</button>
+    <button class="act-btn" id="copy-json">复制 cards.json</button>
+  </div>
+</header>
+<main>
+  <section class="grid">
+    <div class="card-slot"><div class="slot-meta"><span>卡片 01 · cover</span><span>1080 × 1440 px</span></div><div class="card-scale"><article class="xhs-card" data-idx="1" data-layout="cover">  <div class="c-top">  <span class="c-eyebrow"><span class="c-dot"></span>AI 使用反常识</span>  <span class="c-page">01 / 06</span></div>  <div class="c-body c-cover-body">  <div class="c-cover-rule"></div>  <h1 class="c-cover-title c-cover-title-sm">写得越长
+AI 越爱糊弄你</h1>  <p class="c-cover-sub">302.8 万围观后，普通人最该学的减负法</p>  <div class="c-hero-stat">  <div class="c-stat-top">    <div class="c-stat-num">99%</div>    <div class="c-stat-right">      <div class="c-stat-label">可删掉的废话规矩</div>      <div class="c-stat-note">滑看完整清单</div>    </div>  </div>  <div class="c-stat-track"><div class="c-stat-fill"></div></div></div></div>  <div class="c-foot">  <span class="c-handle">@bananapai</span>  <span class="c-swipe">左滑阅读 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></article></div></div><div class="card-slot"><div class="slot-meta"><span>卡片 02 · points</span><span>1080 × 1440 px</span></div><div class="card-scale"><article class="xhs-card" data-idx="2" data-layout="points">  <div class="c-top">  <span class="c-eyebrow"><span class="c-dot"></span></span>  <span class="c-page">02 / 06</span></div>  <div class="c-body">  <h2 class="c-title">为什么规矩越多越翻车</h2>  <div class="c-point-list"><div class="c-point-row">  <div class="c-icon-box"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>  <div class="c-point-copy">    <div class="c-point-head"><span class="c-pnum">01</span>贴满便利贴</div>    <div class="c-point-body">指令写得太长，AI 扫一眼就漏关键项。</div>  </div></div><div class="c-point-row">  <div class="c-icon-box"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>  <div class="c-point-copy">    <div class="c-point-head"><span class="c-pnum">02</span>客厅旧纸箱</div>    <div class="c-point-body">项目里留着烂范本，它就会照猫画虎抄。</div>  </div></div></div></div>  <div class="c-foot">  <span class="c-meta">把写给 AI 的说明书全删光</span>  <span class="c-swipe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></article></div></div><div class="card-slot"><div class="slot-meta"><span>卡片 03 · compare</span><span>1080 × 1440 px</span></div><div class="card-scale"><article class="xhs-card" data-idx="3" data-layout="compare">  <div class="c-top">  <span class="c-eyebrow"><span class="c-dot"></span></span>  <span class="c-page">03 / 06</span></div>  <div class="c-body">  <h2 class="c-title">堆规矩 vs 硬验收</h2>  <div class="c-cmp-stack">    <div class="c-cmp-box c-cmp-old">      <div class="c-cmp-label">常见误区</div>      <ul><li><span class="c-li-ic c-li-bad"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span><span>反复补一句下次别错</span></li><li><span class="c-li-ic c-li-bad"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span><span>大头精力花在返工吵架</span></li></ul>    </div>    <div class="c-cmp-arrow"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg></div>    <div class="c-cmp-box c-cmp-new">      <div class="c-cmp-label c-cmp-label-new">推荐做法</div>      <ul><li><span class="c-li-ic c-li-good"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span>用模板和清单自动拦错</span></li><li><span class="c-li-ic c-li-good"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span>七成精力放在成品验货</span></li></ul>    </div>      </div></div>  <div class="c-foot">  <span class="c-meta">把写给 AI 的说明书全删光</span>  <span class="c-swipe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></article></div></div><div class="card-slot"><div class="slot-meta"><span>卡片 04 · points</span><span>1080 × 1440 px</span></div><div class="card-scale"><article class="xhs-card" data-idx="4" data-layout="points">  <div class="c-top">  <span class="c-eyebrow"><span class="c-dot"></span></span>  <span class="c-page">04 / 06</span></div>  <div class="c-body">  <h2 class="c-title">冷静看数据，别盲目神化</h2>  <div class="c-point-list"><div class="c-point-row">  <div class="c-icon-box"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>  <div class="c-point-copy">    <div class="c-point-head"><span class="c-pnum">01</span>先看边界</div>    <div class="c-point-body">月交 3,000 次改动为舞台自述，无第三方审计。</div>  </div></div><div class="c-point-row">  <div class="c-icon-box"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>  <div class="c-point-copy">    <div class="c-point-head"><span class="c-pnum">02</span>扎心真相</div>    <div class="c-point-body">盲目加速确实产出涨 66%，但事故涨 242.7%。</div>  </div></div></div></div>  <div class="c-foot">  <span class="c-meta">把写给 AI 的说明书全删光</span>  <span class="c-swipe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></article></div></div><div class="card-slot"><div class="slot-meta"><span>卡片 05 · flow</span><span>1080 × 1440 px</span></div><div class="card-scale"><article class="xhs-card" data-idx="5" data-layout="flow">  <div class="c-top">  <span class="c-eyebrow"><span class="c-dot"></span></span>  <span class="c-page">05 / 06</span></div>  <div class="c-body">  <h2 class="c-title">普通人今晚照做 3 步</h2>  <div class="c-flow-list"><div class="c-step">  <div class="c-step-rail"><span class="c-step-dot">1</span><span class="c-step-line"></span></div>  <div class="c-step-card">    <div class="c-step-top"><span class="c-step-title"></span></div>    <div class="c-step-detail"></div>  </div></div><div class="c-step">  <div class="c-step-rail"><span class="c-step-dot">2</span><span class="c-step-line"></span></div>  <div class="c-step-card">    <div class="c-step-top"><span class="c-step-title"></span></div>    <div class="c-step-detail"></div>  </div></div><div class="c-step c-step-last">  <div class="c-step-rail"><span class="c-step-dot">3</span><span class="c-step-line"></span></div>  <div class="c-step-card">    <div class="c-step-top"><span class="c-step-title"></span></div>    <div class="c-step-detail"></div>  </div></div></div></div>  <div class="c-foot">  <span class="c-meta">把写给 AI 的说明书全删光</span>  <span class="c-swipe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div></article></div></div><div class="card-slot"><div class="slot-meta"><span>卡片 06 · verdict</span><span>1080 × 1440 px</span></div><div class="card-scale"><article class="xhs-card" data-idx="6" data-layout="verdict">  <div class="c-top">  <span class="c-eyebrow"><span class="c-dot"></span></span>  <span class="c-page">06 / 06</span></div>  <div class="c-body c-verdict-body">  <h2 class="c-title">少写规矩，多定验收标准</h2>  <div class="c-quote-block"><p>会收拾院子、会定标准、会验收结果的人，永远最值钱。</p></div>  <div class="c-tk-grid"></div>  <div class="c-cta-box">  <span class="c-cta-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>  <span>你最想删掉给 AI 写的哪条废话？</span></div></div>  <div class="c-foot">  <span class="c-meta">收藏备用，今晚删掉三条废话规则</span>  <span class="c-end-mark">END</span></div></article></div></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>一鱼多吃：同步衍生公众号封面（900 × 383）</h2></div>
+    <div class="wx-wrap"><div class="wx-cover" id="wx-cover">  <div class="wx-left">    <div class="wx-eyebrow"><span class="c-dot"></span>AI 使用反常识</div>    <div class="wx-title">写得越长
+AI 越爱糊弄你</div>    <div class="wx-sub">302.8 万围观后，普通人最该学的减负法</div>    <div class="wx-handle">@bananapai</div>  </div>  <div class="wx-right">    <div class="wx-stat">99%</div>    <div class="wx-stat-label">可删掉的废话规矩</div>  </div></div></div>
+  </section>
+
+  
+
+  <section class="panel">
+    <div class="panel-head"><h2>原文溯源对照表（防幻觉核验）</h2></div>
+    <table>
+      <thead><tr><th>页码</th><th>布局</th><th>卡片标题</th><th>原文依据（source_ref）</th></tr></thead>
+      <tbody><tr><td>01</td><td><code>cover</code></td><td>写得越长
+AI 越爱糊弄你</td><td>原帖：@poteto 302.8 万浏览</td></tr><tr><td>02</td><td><code>points</code></td><td>为什么规矩越多越翻车</td><td>原文第 02 节：倒金字塔与花园比喻</td></tr><tr><td>03</td><td><code>compare</code></td><td>堆规矩 vs 硬验收</td><td>原文第 03 节：盲写与先验货对比表</td></tr><tr><td>04</td><td><code>points</code></td><td>冷静看数据，别盲目神化</td><td>原文第 01/03 节核实注记</td></tr><tr><td>05</td><td><code>flow</code></td><td>普通人今晚照做 3 步</td><td>原文第 04 节：4 步大白话减负清单</td></tr><tr><td>06</td><td><code>verdict</code></td><td>少写规矩，多定验收标准</td><td>原文结尾段</td></tr></tbody>
+    </table>
+  </section>
+</main>
+<textarea id="raw-json" hidden>{
+  &quot;deck_title&quot;: &quot;把写给 AI 的说明书全删光&quot;,
+  &quot;xhs_title&quot;: &quot;别再给AI写长说明书了&quot;,
+  &quot;theme&quot;: &quot;ivory-serif&quot;,
+  &quot;handle&quot;: &quot;@bananapai&quot;,
+  &quot;footer_note&quot;: &quot;收藏备用，今晚删掉三条废话规则&quot;,
+  &quot;cards&quot;: [
+    {
+      &quot;layout&quot;: &quot;cover&quot;,
+      &quot;eyebrow&quot;: &quot;AI 使用反常识&quot;,
+      &quot;title&quot;: &quot;写得越长\nAI 越爱糊弄你&quot;,
+      &quot;subtitle&quot;: &quot;302.8 万围观后，普通人最该学的减负法&quot;,
+      &quot;stat&quot;: &quot;99%&quot;,
+      &quot;stat_label&quot;: &quot;可删掉的废话规矩&quot;,
+      &quot;source_ref&quot;: &quot;原帖：@poteto 302.8 万浏览&quot;
+    },
+    {
+      &quot;layout&quot;: &quot;points&quot;,
+      &quot;title&quot;: &quot;为什么规矩越多越翻车&quot;,
+      &quot;items&quot;: [
+        {
+          &quot;head&quot;: &quot;贴满便利贴&quot;,
+          &quot;body&quot;: &quot;指令写得太长，AI 扫一眼就漏关键项。&quot;
+        },
+        {
+          &quot;head&quot;: &quot;客厅旧纸箱&quot;,
+          &quot;body&quot;: &quot;项目里留着烂范本，它就会照猫画虎抄。&quot;
+        }
+      ],
+      &quot;source_ref&quot;: &quot;原文第 02 节：倒金字塔与花园比喻&quot;
+    },
+    {
+      &quot;layout&quot;: &quot;compare&quot;,
+      &quot;title&quot;: &quot;堆规矩 vs 硬验收&quot;,
+      &quot;left_title&quot;: &quot;光靠嘴叮嘱&quot;,
+      &quot;right_title&quot;: &quot;卡进检查项&quot;,
+      &quot;left_items&quot;: [
+        &quot;反复补一句下次别错&quot;,
+        &quot;大头精力花在返工吵架&quot;
+      ],
+      &quot;right_items&quot;: [
+        &quot;用模板和清单自动拦错&quot;,
+        &quot;七成精力放在成品验货&quot;
+      ],
+      &quot;source_ref&quot;: &quot;原文第 03 节：盲写与先验货对比表&quot;
+    },
+    {
+      &quot;layout&quot;: &quot;points&quot;,
+      &quot;title&quot;: &quot;冷静看数据，别盲目神化&quot;,
+      &quot;items&quot;: [
+        {
+          &quot;head&quot;: &quot;先看边界&quot;,
+          &quot;body&quot;: &quot;月交 3,000 次改动为舞台自述，无第三方审计。&quot;
+        },
+        {
+          &quot;head&quot;: &quot;扎心真相&quot;,
+          &quot;body&quot;: &quot;盲目加速确实产出涨 66%，但事故涨 242.7%。&quot;
+        }
+      ],
+      &quot;source_ref&quot;: &quot;原文第 01/03 节核实注记&quot;
+    },
+    {
+      &quot;layout&quot;: &quot;flow&quot;,
+      &quot;title&quot;: &quot;普通人今晚照做 3 步&quot;,
+      &quot;steps&quot;: [
+        {
+          &quot;head&quot;: &quot;分三堆&quot;,
+          &quot;body&quot;: &quot;挑出废话规矩、能卡死的项和要人拍板的判断。&quot;
+        },
+        {
+          &quot;head&quot;: &quot;做盲比&quot;,
+          &quot;body&quot;: &quot;小事分别试长规矩和短规矩，哪组好用留哪组。&quot;
+        },
+        {
+          &quot;head&quot;: &quot;狠心删&quot;,
+          &quot;body&quot;: &quot;加不加都一样的旧规则，今晚直接删干净。&quot;
+        }
+      ],
+      &quot;source_ref&quot;: &quot;原文第 04 节：4 步大白话减负清单&quot;
+    },
+    {
+      &quot;layout&quot;: &quot;verdict&quot;,
+      &quot;title&quot;: &quot;少写规矩，多定验收标准&quot;,
+      &quot;quote&quot;: &quot;会收拾院子、会定标准、会验收结果的人，永远最值钱。&quot;,
+      &quot;bullets&quot;: [
+        &quot;先跑顺 1 件小事，别急着同时开几十个任务。&quot;,
+        &quot;今晚删掉 3 条加不加都一样的旧规矩。&quot;
+      ],
+      &quot;cta&quot;: &quot;你最想删掉给 AI 写的哪条废话？&quot;,
+      &quot;source_ref&quot;: &quot;原文结尾段&quot;
+    }
+  ]
+}</textarea>
+<div class="toast" id="toast">已复制</div>
+<script>
+const THEMES = {"editorial-white": {"label": "绯红杂志白", "bg": "#FFFFFF", "surface": "#F8FAFC", "surface_alt": "#F4F4F5", "ink": "#111827", "ink_soft": "#374151", "muted": "#6B7280", "line": "#E5E7EB", "line_strong": "#111827", "accent": "#DC2626", "accent_soft": "#FEF2F2", "accent_ink": "#FFFFFF"}, "slate-graphite": {"label": "石墨建筑白", "bg": "#FFFFFF", "surface": "#F4F4F5", "surface_alt": "#FAFAFA", "ink": "#09090B", "ink_soft": "#27272A", "muted": "#71717A", "line": "#E4E4E7", "line_strong": "#09090B", "accent": "#18181B", "accent_soft": "#F4F4F5", "accent_ink": "#FFFFFF"}, "sage-note": {"label": "黛青笔记白", "bg": "#FFFFFF", "surface": "#F8FAFC", "surface_alt": "#F1F5F9", "ink": "#0F172A", "ink_soft": "#334155", "muted": "#64748B", "line": "#E2E8F0", "line_strong": "#0F172A", "accent": "#0F766E", "accent_soft": "#F0FDFA", "accent_ink": "#FFFFFF"}, "ivory-serif": {"label": "米纸画报衬线", "bg": "#FAF8F4", "surface": "#F3EFE8", "surface_alt": "#FFFFFF", "ink": "#141413", "ink_soft": "#3D3C38", "muted": "#7A776F", "line": "#E3DED4", "line_strong": "#141413", "accent": "#B91C1C", "accent_soft": "#FCF2F2", "accent_ink": "#FFFFFF"}};
+const root = document.documentElement;
+const toast = (msg) => {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 1600);
+};
+document.querySelectorAll('.t-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.theme;
+    const t = THEMES[id];
+    if (!t) return;
+    Object.entries(t).forEach(([k, v]) => {
+      if (k !== 'label') root.style.setProperty('--' + k, v);
+    });
+    document.querySelectorAll('.t-btn').forEach(b => b.classList.toggle('active', b === btn));
+    toast('已切换主题：' + t.label);
+  });
+});
+document.getElementById('copy-json').addEventListener('click', async () => {
+  await navigator.clipboard.writeText(document.getElementById('raw-json').value);
+  toast('已复制 cards.json');
+});
+const capBtn = document.getElementById('copy-caption');
+if (capBtn) {
+  capBtn.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(document.getElementById('caption-text').textContent);
+    toast('已复制小红书配文');
+  });
+}
+</script>
+</body>
+</html>

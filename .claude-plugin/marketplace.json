@@ -1,0 +1,65 @@
+{
+  "name": "bananapai-skills",
+  "owner": {
+    "name": "bananapai",
+    "url": "https://github.com/zhengycsh"
+  },
+  "description": "6 个面向中文 AI 与科技创作者的开源 Agent Skills 一键聚合套件（radar · rules · gzh · xhs · video · ops）。",
+  "license": "MIT",
+  "plugins": [
+    {
+      "name": "bananapai-radar",
+      "description": "17 权威信源 + 20 科技大佬 + 流量盘/立人设双轴分 + 3h 推飞书",
+      "source": {
+        "type": "github",
+        "repo": "zhengycsh/bananapai-radar"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "bananapai-creator-rules",
+      "description": "5 条写作铁律 + 整段黄金范本 + 18 组真假对照逐行体检",
+      "source": {
+        "type": "github",
+        "repo": "zhengycsh/bananapai-creator-rules"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "bananapai-gzh-writer",
+      "description": "公众号科技评测长文引擎（写作/质检解耦 + 纯白双皮肤 + 双引擎去 AI 味）",
+      "source": {
+        "type": "github",
+        "repo": "zhengycsh/bananapai-gzh-writer"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "bananapai-xhs-cards",
+      "description": "小红书 3:4 高清图卡与 3 肤色 4 尺寸封面（零生图 API、零错别字）",
+      "source": {
+        "type": "github",
+        "repo": "zhengycsh/bananapai-xhs-cards"
+      },
+      "license": "MIT"
+    },
+    {
+      "name": "bananapai-video-factory",
+      "description": "9:16 竖屏真 2K 知识短视频工厂（50 卡导演校验 + 177 国真实 3D 地图 + 15s 样板）",
+      "source": {
+        "type": "github",
+        "repo": "zhengycsh/bananapai-video-factory"
+      },
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "bananapai-creator-ops",
+      "description": "人设契约校验 + 六层漏斗复盘 + 协议审计 + SkillHub 安全打包",
+      "source": {
+        "type": "github",
+        "repo": "zhengycsh/bananapai-creator-ops"
+      },
+      "license": "MIT"
+    }
+  ]
+}
